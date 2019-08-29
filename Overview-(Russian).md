@@ -36,16 +36,16 @@ Aquality Selenium является надстройкой над инструм�
 
 ### 2. CONFIGURATIONS
 
-Aquality Selenium предоставляет пользователю гибкие возможности по конфигурации запусков путём редактирования конфигурационного файла [settings.json](../Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json)
+Aquality Selenium предоставляет пользователю гибкие возможности по конфигурации запусков путём редактирования конфигурационного файла [settings.json](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json)
 Большинство настроек понятны без дополнительных объяснений, но основные моменты обозначены ниже в данном разделе.
 Также существует возможность использования Aquality Selenium реализовав собственные классы конфигурации.
 
 ### 2.1. SETTINGS
 
-Работа с решением подразумевает использование [settings.json](../Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) или его измененных копий для запуска тестов. По умолчанию используется файл [settings.json](../Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) хранящийся в dll библиотеки как Embedded Resource. Если вам необходимо изменить какие-либо настройки в данном файле, вам необходимо создать такой же файл в директории `Resources` вашего проекта, к которому подключена данная библиотека, и уже в нем изменять необходимые параметы. Также можно создать несколько копий `settings` файла для единовременного хранения нескольких конфигураций, отличающихся какими-либо параметрами. При этом имя должно соответствовать шаблону `settings.{profile}.json`. Cоздавать данные файлы необходимо в той же директории `Resources`. Как правило это удобно, когда есть необходимость выполнять запуск тестов на различных операционных системах, машинах, браузерах и т.п. Например, в настоящее время команда разработчиков Aquality Selenium использует две конфигурации [settings.json](../Aquality.Selenium/tests/Aquality.Selenium.Tests/Resources/settings.json) и [settings.local.json](../Aquality.Selenium/tests/Aquality.Selenium.Tests/Resources/settings.local.json) для выполнения запусков в локальном docker Circle CI и на персональной инфраструктуре.
+Работа с решением подразумевает использование [settings.json](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) или его измененных копий для запуска тестов. По умолчанию используется файл [settings.json](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) хранящийся в dll библиотеки как Embedded Resource. Если вам необходимо изменить какие-либо настройки в данном файле, вам необходимо создать такой же файл в директории `Resources` вашего проекта, к которому подключена данная библиотека, и уже в нем изменять необходимые параметы. Также можно создать несколько копий `settings` файла для единовременного хранения нескольких конфигураций, отличающихся какими-либо параметрами. При этом имя должно соответствовать шаблону `settings.{profile}.json`. Cоздавать данные файлы необходимо в той же директории `Resources`. Как правило это удобно, когда есть необходимость выполнять запуск тестов на различных операционных системах, машинах, браузерах и т.п. Например, в настоящее время команда разработчиков Aquality Selenium использует две конфигурации [settings.json](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Resources/settings.json) и [settings.local.json](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Resources/settings.local.json) для выполнения запусков в локальном docker Circle CI и на персональной инфраструктуре.
 Для того, чтобы удобно управлять тем, какой конфигурационный файл необходимо использовать можно установить переменную окружения с именем `profile` и присвоить ей желаемое значение (например, local). По умолчанию во время запусков используется файл с именем `settings.json`.
 
-Любой параметр [settings.json](../Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) может быть также переопределен через переменную окружения. Для этого необходимо указать `jsonPath` к параметру в JSON и его значение. Например: `driverSettings.chrome.webDriverVersion: 77.0.3865.10`.
+Любой параметр [settings.json](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) может быть также переопределен через переменную окружения. Для этого необходимо указать `jsonPath` к параметру в JSON и его значение. Например: `driverSettings.chrome.webDriverVersion: 77.0.3865.10`.
 
 Settings файл содержит несколько секций, назначение которых описывается ниже.
 
@@ -55,17 +55,17 @@ Settings файл содержит несколько секций, назнач
 `isRemote` параметр определят будет ли запуск выполняться на той же машине, где выполняется .NET процесс или использовать удалённый сервер, указанный в параметре `remoteConnectionUrl`.
 
 #### 2.3. DRIVER SETTINGS
-`driverSettings` секция файла [settings.json](../Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) предоставляет возможность устанавливать необходимые capabilities, options или start arguments для web driver.
+`driverSettings` секция файла [settings.json](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) предоставляет возможность устанавливать необходимые capabilities, options или start arguments для web driver.
 
 Для получения допустимых аргументов и опций обратитесь к официальным источникам от разработчиков браузеров. Например, для chrome: [run-chromium-with-flags](https://www.chromium.org/developers/how-tos/run-chromium-with-flags)
 
-Мы постарались [здесь](./IExplorer_Settings.md) описать особенности работы с IExplorer самостоятельно ввиду разрознености информации на этот счёт в интернете.
+Мы постарались [здесь](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/IExplorer-Settings) описать особенности работы с IExplorer самостоятельно ввиду разрознености информации на этот счёт в интернете.
 
 #### 2.4. TIMEOUTS
 
-[settings.json](../Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) содержит секцию `timeouts`, которая включает в себя набор параметров, связанных с различного рода таймаутами, используемыми в решении.
+[settings.json](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) содержит секцию `timeouts`, которая включает в себя набор параметров, связанных с различного рода таймаутами, используемыми в решении.
 
-Все параметры данной конфигурации используются для инициализации объекта класса [TimeoutConfiguration](../Aquality.Selenium/src/Aquality.Selenium/Configurations/TimeoutConfiguration.cs), доступного впоследствии путем обращения `Configuration.Instance.TimeoutConfiguration`.
+Все параметры данной конфигурации используются для инициализации объекта класса [TimeoutConfiguration](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Configurations/TimeoutConfiguration.cs), доступного впоследствии путем обращения `Configuration.Instance.TimeoutConfiguration`.
 
 Ниже приводится описание параметров из секции `timeouts` c их назначением:
 
@@ -80,13 +80,13 @@ Settings файл содержит несколько секций, назнач
 
 #### 2.5 RETRY POLICY
 
-Секция `retry` файла [settings.json](../Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) отвечает за конфигурацию количества попыток выполнения операций над элементом. Все операции над элементами (нажатия, ввод текста и т.п.) могут быть выполнены повторно в случае неудачи. Данная логика заложена в классе [ElementActionRetrier](../Aquality.Selenium/src/Aquality.Selenium/Utilities/ElementActionRetrier.cs) посредством которого выполняются любые операции.
+Секция `retry` файла [settings.json](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) отвечает за конфигурацию количества попыток выполнения операций над элементом. Все операции над элементами (нажатия, ввод текста и т.п.) могут быть выполнены повторно в случае неудачи. Данная логика заложена в классе [ElementActionRetrier](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Utilities/ElementActionRetrier.cs) посредством которого выполняются любые операции.
 
 Параметр `number` означает количество предпринимаемых попыток выполнить операцию прежде чем выбросить исключение.
 
 Параметр `pollingInterval` означает интервал между попытками в миллисекудах.
 
-[ElementActionRetrier](../Aquality.Selenium/src/Aquality.Selenium/Utilities/ElementActionRetrier.cs) автоматически отлавливает исключения `StaleElementReferenceException` и `InvalidElementStateException` и повторяет попытку снова. 
+[ElementActionRetrier](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Utilities/ElementActionRetrier.cs) автоматически отлавливает исключения `StaleElementReferenceException` и `InvalidElementStateException` и повторяет попытку снова. 
 
 #### 2.6. LOGGING
 
@@ -96,14 +96,14 @@ Settings файл содержит несколько секций, назнач
 
 Логирование поддерживается на языках:
 
-- [en](../Aquality.Selenium/src/Aquality.Selenium/Resources/Localization/en.json) - Английский
-- [ru](../Aquality.Selenium/src/Aquality.Selenium/Resources/Localization/ru.json) - Русский
+- [en](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Resources/Localization/en.json) - Английский
+- [ru](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Resources/Localization/ru.json) - Русский
 
-Значение языка логирования устанавливается в параметре [logger.language](../Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json).
+Значение языка логирования устанавливается в параметре [logger.language](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json).
 
 #### 2.7. CLOUD USAGE
 
-Для того, чтобы настроить запуск на удалённом сервере Selenium Grid (Selenoid, Zalenium) или на платформах вроде BrowserStack, Saucelabs и т.д., необходимо в конфигурационном файле [settings.json](../Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) установить корректное значение URL для подключения к сервису в параметр `remoteConnectionUrl`, а также убедиться, что параметр `isRemote` равен **true**.
+Для того, чтобы настроить запуск на удалённом сервере Selenium Grid (Selenoid, Zalenium) или на платформах вроде BrowserStack, Saucelabs и т.д., необходимо в конфигурационном файле [settings.json](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) установить корректное значение URL для подключения к сервису в параметр `remoteConnectionUrl`, а также убедиться, что параметр `isRemote` равен **true**.
 Например, для BrowserStack параметр может иметь вид [https://USERNAME:AUTOMATE_KEY@hub-cloud.browserstack.com/wd/hub](https://USERNAME:AUTOMATE_KEY@hub-cloud.browserstack.com/wd/hub).
 
 #### 2.8. ACTIONS HIGHLIGHTING
@@ -112,7 +112,7 @@ Settings файл содержит несколько секций, назнач
 
 #### 2.9. ACCESS FROM THE CODE
 
-Доступ к данным из конфигурационного файла обеспечивается посредством обращения к методам экземпляра класса [Configuration](../Aquality.Selenium/src/Aquality.Selenium/Configurations/Configuration.cs). Например:  
+Доступ к данным из конфигурационного файла обеспечивается посредством обращения к методам экземпляра класса [Configuration](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Configurations/Configuration.cs). Например:  
 ```csharp
 var browserName = Configuration.Instance.BrowserProfile.BrowserName;
 ```
@@ -126,7 +126,7 @@ var browserName = Configuration.Instance.BrowserProfile.BrowserName;
 
 Решение предполагает наличие единственного экземпляра класса `Browser` (содержит поле типа `RemoteWebDriver`) в рамках одного потока исполнения. Как правило тесты работают с одним экземпляром браузера и данный подход оптимален.
 
-Если вы решаете задачу использования в рамках одного теста несколько браузеров, каждый браузер необходимо создавать в отдельном потоке. С примерами работы в многопоточном режиме можно ознакомиться здесь [BrowserConcurrencyTests.cs](../Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Usecases/BrowserConcurrencyTests.cs)
+Если вы решаете задачу использования в рамках одного теста несколько браузеров, каждый браузер необходимо создавать в отдельном потоке. С примерами работы в многопоточном режиме можно ознакомиться здесь [BrowserConcurrencyTests.cs](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Usecases/BrowserConcurrencyTests.cs)
 
 Если вы используете стандартные средства параллелизации, предоставляемые такими инструментами как NUnit, MSTest и т.п., для каждого потока будет автоматически создан свой экземпляр `Browser`.
 
@@ -134,7 +134,7 @@ var browserName = Configuration.Instance.BrowserProfile.BrowserName;
 
 Существует несколько вариантов инициализации Browser. Основной способ базируется на использовании класса `BrowserManager` и его статического свойства `Browser`. Ниже рассматриваются варианты работы с `BrowserManager`.
 
-Если нам необходимо получить браузер с данными из конфигурационого settings файла то достаточно просто произвести вызов:
+Если нам необходимо получить браузер с данными из конфигурационного settings файла то достаточно просто произвести вызов:
 
 ```csharp
 var browser = BrowserManager.Browser;
@@ -146,30 +146,30 @@ var browser = BrowserManager.Browser;
 
 Неявно для пользователя `BrowserManager` предоставляет `Browser` посредством обращения к фабрике браузеров. В решение существуют следующие реализации фабрик:
 
-- [LocalBrowserFactory](../Aquality.Selenium/src/Aquality.Selenium/Browsers/LocalBrowserFactory.cs) - для создания браузера в случае использования параметра `isRemote=false`
-- [RemoteBrowserFactory](../Aquality.Selenium/src/Aquality.Selenium/Browsers/RemoteBrowserFactory.cs) - для создания браузера в случае использования параметра `isRemote=true`
+- [LocalBrowserFactory](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Browsers/LocalBrowserFactory.cs) - для создания браузера в случае использования параметра `isRemote=false`
+- [RemoteBrowserFactory](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Browsers/RemoteBrowserFactory.cs) - для создания браузера в случае использования параметра `isRemote=true`
 
 Каждая реализация фабрики реализует интерфейс `IBrowserFactory` с единственным свойством `Browser`. Это предоставляет возможность реализовать свою фабрику.
 Чтобы `Browser` возвращала `Browser`, созданный вашей реализацией фабрики, необходимо до первого вызова `Browser` установить в `BrowserManager` свою реализацию фабрики, 
 используя метод `SetFactory(IBrowserFactory browserFactory)`. 
-Примеры использования собственной фабрики можно рассмотреть здесь [CustomBrowserFactoryTests](../Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Usecases/CustomBrowserFactoryTests.cs)
+Примеры использования собственной фабрики можно рассмотреть здесь [CustomBrowserFactoryTests](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Usecases/CustomBrowserFactoryTests.cs)
 
 Если по каким либо причинам вы решите отказаться от использования фабрик, у вас остается возможность создать экземпляр `Browser` самостоятельно и в дальнейшем установить его в `BrowserManager.Browser`. 
 Класс `Browser` содержит публичный конструктор со следующей сигнатурой `public Browser(RemoteWebDriver webDriver, IConfiguration configuration)`.
-При этом, для создания собсвенной реализации `IConfiguration`, вам по-прежнему доступно использование уже имеющиxся реализаций `IDriverSettings`, `ITimeoutConfiguration` и т.д.
+При этом, для создания собственной реализации `IConfiguration`, вам по-прежнему доступно использование уже имеющихся реализаций `IDriverSettings`, `ITimeoutConfiguration` и т.д.
 
 #### 3.4. DRIVER OPTIONS
 
 В процессе создания `Browser` и в частности WebDriver используются реализации интерфейса `IDriverSettings`. Реализация включает свойство `DriverOptions`, которые впоследствии устанавливаются в WebDriver при его инициализации. 
-Если вы пользуетесь `BrowserFactory` по умолчанию, список options будет сформирован на основании информации в [settings.json](../Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) файле.
+Если вы пользуетесь `BrowserFactory` по умолчанию, список options будет сформирован на основании информации в [settings.json](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) файле.
 
-Пример с использованием пользовательских options представлен здесь: [Should_BePossibleToUse_CustomFactory](../Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Usecases/CustomBrowserFactoryTests.cs).
+Пример с использованием пользовательских options представлен здесь: [Should_BePossibleToUse_CustomFactory](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Usecases/CustomBrowserFactoryTests.cs).
 
 #### 3.5. DOWNLOAD DIRECTORY
 
 Не редким случаем является необходимость скачивать файлы в браузере и впоследствии производить с ними работу. Чтобы получить текущую директорию для загрузки можно воспользоваться свойством `DownloadDirectory` экземпляра `Browser`.
 
-Для поддержания этой функциональности интерфейс `IDriverSettings` обязывает реализовать свойство `string DownloadDir { get; }`. Если вы используете одну из уже реализованных `BrowserFactory`, то директорию для загрузки файлов необходимо указать в файле [settings.json](../Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json).
+Для поддержания этой функциональности интерфейс `IDriverSettings` обязывает реализовать свойство `string DownloadDir { get; }`. Если вы используете одну из уже реализованных `BrowserFactory`, то директорию для загрузки файлов необходимо указать в файле [settings.json](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json).
 Например: 
 
 ```json
@@ -180,9 +180,9 @@ var browser = BrowserManager.Browser;
 
 Обратите внимание, что ключ `download.default_directory` отличается для разных браузеров. Изучить какие ключи актуальны для каких браузеров можно в соответствующих классах:
 
-- [ChromeSettings.cs](../Aquality.Selenium/src/Aquality.Selenium/Configurations/WebDriverSettings/ChromeSettings.cs)
-- [FirefoxSettings.cs](../Aquality.Selenium/src/Aquality.Selenium/Configurations/WebDriverSettings/FirefoxSettings.cs)
-- [SafariSettings.cs](../Aquality.Selenium/src/Aquality.Selenium/Configurations/WebDriverSettings/SafariSettings.cs)
+- [ChromeSettings.cs](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Configurations/WebDriverSettings/ChromeSettings.cs)
+- [FirefoxSettings.cs](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Configurations/WebDriverSettings/FirefoxSettings.cs)
+- [SafariSettings.cs](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Configurations/WebDriverSettings/SafariSettings.cs)
 
 В настоящее время решение поддерживает загрузку файлов только в браузерах Chrome, Firefox, Safari.
 
@@ -194,7 +194,7 @@ var browser = BrowserManager.Browser;
 BrowserManager.Browser.HandleAlert(AlertAction.Accept);
 ```
 
-Больше примеров использования можно найти здесь [AlertTests](../Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/AlertTests.cs).
+Больше примеров использования можно найти здесь [AlertTests](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/AlertTests.cs).
 
 #### 3.7. SCREENSHOTS
 
@@ -204,7 +204,7 @@ BrowserManager.Browser.HandleAlert(AlertAction.Accept);
 var screenshot = BrowserManager.Browser.GetScreenshot();
 ```
 
-Более подробный пример использования смотрите в тесте [Should_BePossibleTo_TakeScreenshot](../Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/BrowserTests.cs).
+Более подробный пример использования смотрите в тесте [Should_BePossibleTo_TakeScreenshot](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/BrowserTests.cs).
 
 ### **4. ELEMENTS**
 
@@ -212,7 +212,7 @@ var screenshot = BrowserManager.Browser.GetScreenshot();
 
 #### 4.1. ELEMENT FACTORY
 
-Решение включает класс [ElementFactory](../Aquality.Selenium/src/Aquality.Selenium/Elements/ElementFactory.cs), который отвечает за создание элемента необходимого типа. Ниже приводится пример получения `ITextBox`:
+Решение включает класс [ElementFactory](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Elements/ElementFactory.cs), который отвечает за создание элемента необходимого типа. Ниже приводится пример получения `ITextBox`:
 
 ```csharp
 var elementFactory = new ElementFactory();
@@ -224,7 +224,7 @@ var usernameTextBox = elementFactory.GetTextBox(By.Id("username"), "Username");
 
 #### 4.2. CUSTOM ELEMENTS
 
-Пользователь имеет возможность создать свой элемент или расширить имеющийся по умолчанию. Для этих целей `ElementFactory` предоставляет метод `T GetCustomElement<T>`. Достаточно лишь реализовать `IElement` интерфейс или расширить имеющийся класс элемента. С примером расширения и последующего использования можно ознакомиться в классе [CustomElementTests](../Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Usecases/CustomElementTests.cs).
+Пользователь имеет возможность создать свой элемент или расширить имеющийся по умолчанию. Для этих целей `ElementFactory` предоставляет метод `T GetCustomElement<T>`. Достаточно лишь реализовать `IElement` интерфейс или расширить имеющийся класс элемента. С примером расширения и последующего использования можно ознакомиться в классе [CustomElementTests](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Usecases/CustomElementTests.cs).
 
 #### 4.3. LIST OF ELEMENTS
 
@@ -234,7 +234,7 @@ var usernameTextBox = elementFactory.GetTextBox(By.Id("username"), "Username");
 var checkBoxes = elementFactory.FindElements<ICheckBox>(By.XPath("//*[@class='checkbox']"));
 ```
 
-С другими примерами работы с `ElementFactory` и элементами можно ознакомиться здесь [Element Tests](../Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Elements).
+С другими примерами работы с `ElementFactory` и элементами можно ознакомиться здесь [Element Tests](https://github.com/aquality-automation/aquality-selenium-dotnet/tree/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Elements).
 
 
 #### 4.4. STATES OF ELEMENTS
@@ -248,18 +248,18 @@ var link = elementFactory.GetLink(By.Id("redirect"), "Link", state: ElementState
 ```
 
 При работе с элементами частой является ситуация проверки состояния элемента или ожидание желаемого состояния.
-Данная функциональность реализуется посредством класса [ElementStateProvider](../Aquality.Selenium/src/Aquality.Selenium/Elements/ElementStateProvider.cs). Доступ к экземпляру этого класса можно получить посредством свойства `State` у элемента:
+Данная функциональность реализуется посредством класса [ElementStateProvider](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Elements/ElementStateProvider.cs). Доступ к экземпляру этого класса можно получить посредством свойства `State` у элемента:
 
 ```csharp
 UserNameTextBox.State.WaitForEnabled();
 var isDisplayed = UserNameTextBox.State.IsDisplayed;
 ```
 
-Больше примеров можно увидеть в классе [ElementStateTests](../Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/ElementStateTests.cs).
+Больше примеров можно увидеть в классе [ElementStateTests](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/ElementStateTests.cs).
 
 ### **5. FORMS**
 
-Основное назначение решения  - помощь в автоматизации тестирования Web приложений. Существует практика автоматизации с использованием подхода [Page Objects](https://github.com/SeleniumHQ/selenium/wiki/PageObjects). Для поддержания и расширения данного подхода решение предлагает к использованию класс [Form](../Aquality.Selenium/src/Aquality.Selenium/Forms/Form.cs), который может служить родительским классом для всех описываемых страниц и форм приложения. Пример использования:
+Основное назначение решения  - помощь в автоматизации тестирования Web приложений. Существует практика автоматизации с использованием подхода [Page Objects](https://github.com/SeleniumHQ/selenium/wiki/PageObjects). Для поддержания и расширения данного подхода решение предлагает к использованию класс [Form](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Forms/Form.cs), который может служить родительским классом для всех описываемых страниц и форм приложения. Пример использования:
 
 ```csharp
 public class SliderForm : Form 
@@ -270,21 +270,21 @@ public class SliderForm : Form
 }
 ```
 
-Здесь `Id = "slider_row"` устанавливает локатор, который будет использован при проверке открытия страницы/формы, используя свойство `IsDisplayed` класса [Form](../Aquality.Selenium/src/Aquality.Selenium/Forms/Form.cs).
+Здесь `Id = "slider_row"` устанавливает локатор, который будет использован при проверке открытия страницы/формы, используя свойство `IsDisplayed` класса [Form](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Forms/Form.cs).
 
-Пример теста с использованием Page Objects здесь [ShoppingCartTests](../Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Usecases/ShoppingCartTests.cs).
+Пример теста с использованием Page Objects здесь [ShoppingCartTests](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Usecases/ShoppingCartTests.cs).
 
 ### **6. JAVASCRIPT EXECUTION**
 
 При необходимости выполнить какой либо JavaScript на открытой странице можно воспользоваться одним из методов `ExecuteScript` класса `Browser`.
-Решение содержит достаточное количество наиболее используемых скриптов при выполнении автоматизации тестирования. Список скриптов представлен перечислением JavaScript. Сами скрипты расположены в директории ресурсов [JavaScripts](../Aquality.Selenium/src/Aquality.Selenium/Resources/JavaScripts).
-Примеры использования метода имеются в классе [BrowserTests](../Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/BrowserTests.cs).
+Решение содержит достаточное количество наиболее используемых скриптов при выполнении автоматизации тестирования. Список скриптов представлен перечислением [JavaScript](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Browsers/JavaScript.cs). Сами скрипты расположены в директории ресурсов [JavaScripts](https://github.com/aquality-automation/aquality-selenium-dotnet/tree/master/Aquality.Selenium/src/Aquality.Selenium/Resources/JavaScripts).
+Примеры использования метода имеются в классе [BrowserTests](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/BrowserTests.cs).
 
 Также существует перегрузка для передачи файла с JavaScript или непосредственно строки со скриптом.
 
 ### **7. JSON FILE**
 
-Aquality Selenium использует для своей работы и предоставляет доступ к классу [JsonFile](../Aquality.Selenium/src/Aquality.Selenium/Utilities/JsonFile.cs).
+Aquality Selenium использует для своей работы и предоставляет доступ к классу [JsonFile](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Utilities/JsonFile.cs).
 Данный класс предоставляет удобные методы для работы с JSON файлами вашего проекта.
 Например, если вы захотите хранить URL сайта с которым вы работаете как параметр конфигурации вы сможете считывать значения из JSON при помощи указанного класса:
 
