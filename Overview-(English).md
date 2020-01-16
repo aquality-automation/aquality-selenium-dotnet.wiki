@@ -13,22 +13,22 @@ Aquality Selenium is a wrapper over Selenium WebDriver tool that allows to autom
     - <a href='#27-cloud-usage'>2.7. CLOUD USAGE</a>
     - <a href='#28-actions-highlighting'>2.8. ACTIONS HIGHLIGHTING</a>
     - <a href='#29-access-from-the-code'>2.9. ACCESS FROM THE CODE</a>
- - <a href='#3-browser'>3. BROWSER</a>
-    - <a href='#31-parallel-runs'>3.1. PARALLEL RUNS</a>
-    - <a href='#32-browser-manager'>3.2. BROWSER MANAGER</a>
-    - <a href='#33-browser-factory'>3.3. BROWSER FACTORY</a>
-    - <a href='#34-driver-options'>3.4. DRIVER OPTIONS</a>
-    - <a href='#35-download-directory'>3.5. DOWNLOAD DIRECTORY</a>
-    - <a href='#36-alerts'>3.6. ALERTS</a>
-    - <a href='#37-screenshots'>3.7. SCREENSHOTS</a>
- - <a href='#4-elements'>4. ELEMENTS</a>
-    - <a href='#41-element-factory'>4.1. ELEMENT FACTORY</a>
-    - <a href='#42-custom-elements'>4.2. CUSTOM ELEMENTS</a>
-    - <a href='#43-list-of-elements'>4.3. LIST OF ELEMENTS</a>
-    - <a href='#44-states-of-elements'>4.4. STATES OF ELEMENTS</a>
- - <a href='#5-forms'>5. FORMS</a>
- - <a href='#6-javascript-execution'>6. JAVASCRIPT EXECUTION</a>
- - <a href='#7-json-file'>7. JSON FILE</a>
+ - <a href='#3-configurations'>3. AQUALITY SERVICES</a>
+ - <a href='#4-browser'>4. BROWSER</a>
+    - <a href='#41-parallel-runs'>4.1. PARALLEL RUNS</a>
+    - <a href='#42-browser-manager'>4.2. BROWSER INITIALIZATION</a>
+    - <a href='#43-browser-factory'>4.3. BROWSER FACTORY</a>
+    - <a href='#44-driver-options'>4.4. DRIVER OPTIONS</a>
+    - <a href='#45-download-directory'>4.5. DOWNLOAD DIRECTORY</a>
+    - <a href='#46-alerts'>4.6. ALERTS</a>
+    - <a href='#47-screenshots'>4.7. SCREENSHOTS</a>
+ - <a href='#5-elements'>5. ELEMENTS</a>
+    - <a href='#51-element-factory'>5.1. ELEMENT FACTORY</a>
+    - <a href='#52-custom-elements'>5.2. CUSTOM ELEMENTS</a>
+    - <a href='#53-list-of-elements'>5.3. LIST OF ELEMENTS</a>
+    - <a href='#54-states-of-elements'>5.4. STATES OF ELEMENTS</a>
+ - <a href='#6-forms'>6. FORMS</a>
+ - <a href='#7-javascript-execution'>7. JAVASCRIPT EXECUTION</a>
 
 ### 1. PLATFORM SUPPORT
 
@@ -113,15 +113,27 @@ To set up the run on the remote server with Selenium Grid (Selenoid, Zalenium) o
 
 You can get an access to the settings using instance of [Configuration](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Configurations/Configuration.cs) class. For example:
 ```csharp
-var browserName = Configuration.Instance.BrowserProfile.BrowserName;
+var browserName = AqualityServices.Get<IBrowserProfile>().BrowserName;
 ```
 This construction returns value of `browserName` from `settings.json` file.
 
-### **3. BROWSER**
+### **3. AQUALITY SERVICES**
+
+The solution is based on [dependency injection](https://en.wikipedia.org/wiki/Dependency_injection) technique where class [AqualityServices](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Browsers/AqualityServices.cs) provides us all registered services. For example, if you need to get browser instance: 
+```csharp
+var browser = AqualityServices.Browser;
+```
+Or you can use `public static T Get<T>()` method to get some specific service, for example: 
+```csharp
+var browserProfile = AqualityServices.Get<IBrowserProfile>();
+```
+All aquality services are registered in [BrowserStartup](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Browsers/BrowserStartup.cs) class.
+
+### **4. BROWSER**
 
 The Browser class is a kind of facade for Selenium WebDriver which contains methods for working with browser window and directly with WebDriver (for example, navigate, maximize, etc.). Writing a test script starts by creating an instance of `Browser` - more on this below.
 
-#### 3.1. PARALLEL RUNS
+#### 4.1. PARALLEL RUNS
 
 The solution assumes the existence of only one instance of `Browser` class (has a property of `RemoteWebDriver` type) in the executing thread. Usually tests work with only one instance of browser and this approach is optimal.
 
@@ -129,19 +141,19 @@ If you are working on the task when more than one instance of browser per test i
 
 If you are using standard ways of multi-threading from such tools as NUnit, MSTest, etc., every new thread will work with its own instance of `Browser` class.
 
-#### 3.2. BROWSER MANAGER
+#### 4.2. BROWSER INITIALIZATION
 
-There are several ways how to initialize `Browser`. The main one is based on the usage of `BrowserManager` class which has static property `Browser`. Below are the options of `BrowserManager` usage.
+There are several ways how to initialize `Browser`. The main one is based on the usage of `AqualityServices` class which has static property `Browser`. Below are the options of `AqualityServices` usage.
 
 If you need to get the browser with configuration from settings file you just have to do:
 
 ```csharp
-var browser = BrowserManager.Browser;
+var browser = AqualityServices.Browser;
 ```
 
 The first call of `Browser` creates the necessary instance with WebDriver (it opens web browser window, if it is not headless mode). All the following calls in the current thread will work with this instance.
 
-#### 3.3. BROWSER FACTORY
+#### 4.3. BROWSER FACTORY
 
 `BrowserManager` uses browser factory to create an instance of `Browser`. There are two implementations of browser factory in the solution:
 
@@ -150,15 +162,15 @@ The first call of `Browser` creates the necessary instance with WebDriver (it op
 
 Each factory implements `IBrowserFactory` interface which has only one property `Browser`. It allows you to create your own factory. If you want to use your own implementation of browser factory you have to set it in `BrowserManager` using method `SetFactory(IBrowserFactory browserFactory)` before the very first call of `Browser` property. The examples with custom factory can be found in [CustomBrowserFactoryTests](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Usecases/CustomBrowserFactoryTests.cs) class.
 
-If you don't want to use factories you have an option to create an instance of `Browser` by yourself and set it as value of `BrowserManager.Browser` property. `Browser` class has a public constructor `public Browser(RemoteWebDriver webDriver, IConfiguration configuration)`. You can still use existing implementations of `IDriverSettings`, `ITimeoutConfiguration`, ect., during the creation of your own `IConfiguration`.
+If you don't want to use factories you have an option to create an instance of `Browser` by yourself and set it as value of `AqualityServices.Browser` property. `Browser` class has a public constructor `public Browser(RemoteWebDriver webDriver)`. You can still use existing implementations of `IDriverSettings`, `ITimeoutConfiguration`, ect., during the creation of your own `IConfiguration`.
 
-#### 3.4. DRIVER OPTIONS
+#### 4.4. DRIVER OPTIONS
 
 Implementation of `IDriverSettings` is using during the creation process of `Browser` and in particular WebDriver. `IDriverSettings` includes property `DriverOptions` which is set to WebDriver during its instantiating. If you use default `BrowserFactory`, the list of options will be created based on the information from [settings.json](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) file.
 
 You can find the example with user options here: [Should_BePossibleToUse_CustomFactory](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Usecases/CustomBrowserFactoryTests.cs).
 
-#### 3.5. DOWNLOAD DIRECTORY
+#### 4.5. DOWNLOAD DIRECTORY
 
 It is often necessary to download files from browser and then perform some actions with them. To get the current download directory you can use property `DownloadDirectory` of `Browser` class.
 
@@ -178,46 +190,46 @@ NOTE: Key `download.default_directory` is differ for different browser. You can 
 
 At the moment the library supports file downloading only in Chrome, Firefox, Safari browsers.
 
-#### 3.6. ALERTS
+#### 4.6. ALERTS
 
 `Browser` class provides methods to work with Alerts:
 
 ```csharp
-BrowserManager.Browser.HandleAlert(AlertAction.Accept);
+AqualityServices.Browser.HandleAlert(AlertAction.Accept);
 ```
 
 You can find more examples in [AlertTests](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/AlertTests.cs).
 
-#### 3.7. SCREENSHOTS
+#### 4.7. SCREENSHOTS
 
 `Browser` class has the method to get screenshot of web page:
 
 ```csharp
-var screenshot = BrowserManager.Browser.GetScreenshot();
+var screenshot = AqualityServices.Browser.GetScreenshot();
 ```
 
 For details please see the following test: [Should_BePossibleTo_TakeScreenshot](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/BrowserTests.cs).
 
-### **4. ELEMENTS**
+### **5. ELEMENTS**
 
 When `Browser` is initialized and desired web page is opened you can start to work with its elements.
 
-#### 4.1. ELEMENT FACTORY
+#### 5.1. ELEMENT FACTORY
 
 There is an [ElementFactory](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Elements/ElementFactory.cs) class in the library which is responsible for creating elements of desired type. Below is the example of getting `ITextBox` element:
 
 ```csharp
-var elementFactory = new ElementFactory();
+var elementFactory = AqualityServices.Get<IElementFactory>();
 var usernameTextBox = elementFactory.GetTextBox(By.Id("username"), "Username");
 ```
 
 Using `ElementFactory` you can create an instance of any class that implements `IElement` interface. There are a set of methods in `ElementFactory` which returns implementations of `IElement` that library has (`IButton`, `ITextBox`, `ICheckBox`, etc.). Please use interfaces as much as possible.
 
-#### 4.2. CUSTOM ELEMENTS
+#### 5.2. CUSTOM ELEMENTS
 
 The user is able to create his own element or extend the existing one. `ElementFactory` provides method `T GetCustomElement<T>` for this purpose. You need just to implement `IElement` interface or extend the class of existing element. An example of extension and use can be found  in [CustomElementTests](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Usecases/CustomElementTests.cs) class.
 
-#### 4.3. LIST OF ELEMENTS
+#### 5.3. LIST OF ELEMENTS
 
 `ElementFactory` provides method `FindElements` to get the list of desired elements, the usage of which is demonstrated below:
 
@@ -228,7 +240,7 @@ var checkBoxes = elementFactory.FindElements<ICheckBox>(By.XPath("//*[@class='ch
 You can find other examples with `ElementFactory` and elements in [Element Tests](https://github.com/aquality-automation/aquality-selenium-dotnet/tree/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Elements).
 
 
-#### 4.4. STATES OF ELEMENTS
+#### 5.4. STATES OF ELEMENTS
 
 Depending on the task you may need to find only Displayed elements on the page or elements which at least exist in the source html (ExistsInAnyState). 
 
@@ -247,7 +259,7 @@ var isDisplayed = UserNameTextBox.State.IsDisplayed;
 
 You can get more examples in [ElementStateTests](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/ElementStateTests.cs) class.
 
-### **5. FORMS**
+### **6. FORMS**
 
 The main goal of this library is to help with test automation of web applications. There is a popular practice using [Page Objects](https://github.com/SeleniumHQ/selenium/wiki/PageObjects) approach in test automation. To support and extend this approach solution provides [Form](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Forms/Form.cs) class which can be used as a parent for all pages and forms of the application under test. Example of usage: 
 
@@ -264,21 +276,10 @@ public class SliderForm : Form
 
 Example of test with Page Objects: [ShoppingCartTests](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/Usecases/ShoppingCartTests.cs).
 
-### **6. JAVASCRIPT EXECUTION**
+### **7. JAVASCRIPT EXECUTION**
 
 If you need to execute JavaScript on opened web page you can use one of `ExecuteScript` methods from `Browser` class.
 The solution contains a sufficient amount of most popular JS scripts which are using in test automation. The list of available scripts is represented by [JavaScript](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Browsers/JavaScript.cs) enum. The scripts are located in resource directory [JavaScripts](https://github.com/aquality-automation/aquality-selenium-dotnet/tree/master/Aquality.Selenium/src/Aquality.Selenium/Resources/JavaScripts).
 The examples of methods usages are defined in [BrowserTests](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/BrowserTests.cs) class.
 
 There are also an overridden methods to pass JavaScript directly from file or as string in `Browser` class.
-
-### **7. JSON FILE**
-
-Aquality Selenium uses class [JsonFile](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Utilities/JsonFile.cs) and provides access to it.
-This class provides useful methods to work with JSON files from your project.
-For example, if you want to store web application URL which you are working with as a parameter in configuration, you can get its value from JSON like this:
-
-```csharp
-var environment = new JsonFile("settings.json");
-var url = environment.GetValue<string>(".url");
-```
