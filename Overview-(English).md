@@ -155,7 +155,7 @@ The first call of `Browser` creates the necessary instance with WebDriver (it op
 
 #### 4.3. BROWSER FACTORY
 
-`BrowserManager` uses browser factory to create an instance of `Browser`. There are two implementations of browser factory in the solution:
+`AqualityServices` uses browser factory to create an instance of `Browser`. There are two implementations of browser factory in the solution:
 
 - [LocalBrowserFactory](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Browsers/LocalBrowserFactory.cs) - for creating browser in case of `isRemote=false` parameter.
 - [RemoteBrowserFactory](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Browsers/RemoteBrowserFactory.cs) - for creating browser in case of `isRemote=true` parameter.
