@@ -65,7 +65,7 @@ NOTE: Use official sources from web browser developers to get list of available 
 
 [settings.json](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Resources/settings.json) contains `timeouts` section which includes a set of parameters related to different timeouts that are using in the library.
 
-All these parameters are using to initialize object of [TimeoutConfiguration](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Configurations/TimeoutConfiguration.cs) which is accessible throught `Configuration.Instance.TimeoutConfiguration`.
+All these parameters are using to initialize object of [TimeoutConfiguration](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/src/Aquality.Selenium/Configurations/TimeoutConfiguration.cs) which is accessible throught `AqualityServices.Get<ITimeoutConfiguration>()`.
 
 The following are the parameters from `timeouts` section:
 
