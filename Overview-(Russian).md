@@ -29,6 +29,7 @@ Aquality Selenium является надстройкой над инструм�
     - <a href='#54-states-of-elements'>5.4. STATES OF ELEMENTS</a>
  - <a href='#6-forms'>6. FORMS</a>
  - <a href='#7-javascript-execution'>7. JAVASCRIPT EXECUTION</a>
+ - <a href='#8-javascript-execution'>8. CONDITIONAL WAIT</a>
 
 ### 1. PLATFORM SUPPORT
 В настоящее время Aquality Selenium позволяет автоматизировать веб тесты для Chrome, Firefox, Safari, IExplorer и Edge. Также присутствуют возможности самостоятельно реализовать поддержку новых браузеров, которые поддерживаются Selenium (подробнее [здесь](https://www.seleniumhq.org/about/platforms.jsp)).
@@ -293,3 +294,14 @@ public class SliderForm : Form
 Примеры использования метода имеются в классе [BrowserTests](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/BrowserTests.cs).
 
 Также существует перегрузка для передачи файла с JavaScript или непосредственно строки со скриптом.
+
+### **8. CONDITIONAL WAIT**
+
+В случае необходимости ожидания выполнения какого-либо условия можно использовать IConditionalWait, который по умолчанию реализован [тут](https://github.com/aquality-automation/aquality-selenium-core-dotnet/blob/master/Aquality.Selenium.Core/src/Aquality.Selenium.Core/Waitings/ConditionalWait.cs). Пример ниже показывает как можно получить доступ к реализации этого интерфейса:
+
+``` AqualityServices.ConditionalWait ```
+
+Все методы класса ждут выполнения условия, но по разному возвращают значения и обрабатывают ошибки: 
+1. ```public void WaitForTrue``` - выкидывает ошибку в случае, если условие не выполнилось, ничего не возвращает. Не использует ожидание WebDriver'a.
+2. ```bool WaitFor``` - возвращает true если условие выполнилось или false если не выполнилось, ошибок не выбрасывает.
+3. ```public T WaitFor<T>``` - использует ожидание WebDriver'a, возвращает объект T или ошибку, в случае если условие не выполнилось. 
