@@ -29,6 +29,7 @@ Aquality Selenium is a wrapper over Selenium WebDriver tool that allows to autom
     - <a href='#54-states-of-elements'>5.4. STATES OF ELEMENTS</a>
  - <a href='#6-forms'>6. FORMS</a>
  - <a href='#7-javascript-execution'>7. JAVASCRIPT EXECUTION</a>
+ - <a href='#8-conditional-wait'>8. CONDITIONAL WAIT</a>
 
 ### 1. PLATFORM SUPPORT
 
@@ -283,3 +284,14 @@ The solution contains a sufficient amount of most popular JS scripts which are u
 The examples of methods usages are defined in [BrowserTests](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/BrowserTests.cs) class.
 
 There are also an overridden methods to pass JavaScript directly from file or as string in `Browser` class.
+
+### **8. CONDITIONAL WAIT**
+
+If you need to wait for any condition to be met, you can use the IConditionalWait, which is implemented [here by default](https://github.com/aquality-automation/aquality-selenium-core-dotnet/blob/master/Aquality.Selenium.Core/src/Aquality.Selenium.Core/Waitings/ConditionalWait.cs). You are able to get this implementation by using following code: 
+
+``` AqualityServices.ConditionalWait ```
+
+All class methods wait for the condition to be met, but return values and handle exceptions differently: 
+1. ```public void WaitForTrue``` - throws an exception if the condition is not met, returns nothing. Note that the method doesn't use WebDriver's wait.
+2. ```bool WaitFor``` - returns true if the condition is fulfilled or false otherwise. Method does not throw any exception.
+3. ```public T WaitFor<T>``` - uses the WebDriver's wait, returns a T object or an exception if the condition is not met.
