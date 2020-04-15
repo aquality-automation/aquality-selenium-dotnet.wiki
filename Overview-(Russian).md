@@ -22,6 +22,7 @@ Aquality Selenium является надстройкой над инструм�
     - <a href='#45-download-directory'>4.5. DOWNLOAD DIRECTORY</a>
     - <a href='#46-alerts'>4.6. ALERTS</a>
     - <a href='#47-screenshots'>4.7. SCREENSHOTS</a>
+    - <a href='#48-tabs'>4.8. TABS</a>
  - <a href='#5-elements'>5. ELEMENTS</a>
     - <a href='#51-element-factory'>5.1. ELEMENT FACTORY</a>
     - <a href='#52-custom-elements'>5.2. CUSTOM ELEMENTS</a>
@@ -218,6 +219,16 @@ var screenshot = AqualityServices.Browser.GetScreenshot();
 ```
 
 Более подробный пример использования смотрите в тесте [Should_BePossibleTo_TakeScreenshot](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/BrowserTests.cs).
+
+#### 4.8. TABS
+
+Класс `Browser` предоставляет методы для работы с вкладками:
+
+```csharp
+AqualityServices.Browser.Tabs().SwitchToLastTab();
+```
+
+Больше примеров использования можно найти здесь [BrowserTabsTests](https://github.com/aquality-automation/aquality-selenium-dotnet/blob/master/Aquality.Selenium/tests/Aquality.Selenium.Tests/Integration/BrowserTabsTests.cs).
 
 ### **5. ELEMENTS**
 
