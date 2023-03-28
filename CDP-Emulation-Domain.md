@@ -20,8 +20,24 @@ The Should_BePossibleTo_SetScriptExecutionDisabled_AndEnableAgain demonstrates t
 void setScriptExecutionDisabled(boolean value) - enables (value = false) and disables (value = true) javascript execution in the browser;
 void setScriptExecutionDisabled() - disables javascript execution in the browser.
 This test uses a web page containing buttons that trigger various Alerts using javascscript. After calling the setScriptExecutionDisabled() method, Alert will not appear when the button is clicked (a NoAlertPresentException is thrown). Next, the JS execution is activated using setScriptExecutionDisabled(true) and now Alert will be called when the button is clicked.
-<img width="1064" alt="image" src="https://user-images.githubusercontent.com/110230000/228207811-5c3a432e-dda9-4af8-ade5-21bfd10d31e8.png">
+```c#
+        [Test]
+        public void Should_BePossibleTo_SetScriptExecutionDisabled_AndEnableAgain()
+        {
+            var alertsForm = new JavaScriptAlertsForm();
+            alertsForm.Open();
+            alertsForm.JsAlertButton.Click();
+            Assert.DoesNotThrow(() => AqualityServices.Browser.HandleAlert(AlertAction.Accept), "Alert should appear and be handled");
 
+            Assert.DoesNotThrowAsync(() => DevTools.SetScriptExecutionDisabled(), "Should be possible to set script execution disabled");
+            alertsForm.JsAlertButton.Click();
+            Assert.Throws<NoAlertPresentException>(() => AqualityServices.Browser.HandleAlert(AlertAction.Accept), "Alert should not appear as JS scripts disabled");
+
+            Assert.DoesNotThrowAsync(() => DevTools.SetScriptExecutionDisabled(false), "Should be possible to set script execution enabled");
+            alertsForm.JsAlertButton.Click();
+            Assert.DoesNotThrow(() => AqualityServices.Browser.HandleAlert(AlertAction.Accept), "Alert should appear and be handled as JS scripts are enabled again");
+        }
+```
 ### setScriptExecutionDisabledAndEnableAgainTest
 The setScriptExecutionDisabledAndEnableAgainTest test demonstrates the ability to enable/disable emulation of touch actions (like on smartphones), which is implemented using the following methods:
 
