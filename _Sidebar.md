@@ -1,7 +1,7 @@
 * [Home](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki)
 
   * [Selenium 4 Support](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/Selenium-4-Support)
-    * [CDP Emulation Domain](https://github.com/aquality-automation/aquality-selenium-java/wiki/CDP-Emulation-Domain)
+    * [CDP Emulation Domain](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/CDP-Emulation-Domain)
     * [CDP Network Domain](https://github.com/aquality-automation/aquality-selenium-java/wiki/CDP-Network-Domain)
     * [DevTools handling](https://github.com/aquality-automation/aquality-selenium-java/wiki/DevTools-handling)
     * [JS handling](https://github.com/aquality-automation/aquality-selenium-java/wiki/JS-handling)
