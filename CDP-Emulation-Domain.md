@@ -3,20 +3,15 @@
 The test class EmulationTests demonstrates several common emulation commands that are not related by the common functionality.
 ### Should_BePossibleTo_CheckThatBrowserCanEmulate
 The Should_BePossibleTo_CheckThatBrowserCanEmulate test demonstrates the canEmulate() method, which checks whether the current browser supports device emulation.
-`        [Test]
-        public void Should_BePossibleTo_CheckThatBrowserCanEmulate()
-        {
-            var canEmulate = false;
-            Assert.DoesNotThrowAsync(async () => canEmulate = await DevTools.CanEmulate(), "Should be possible to check that browser can emulate");
-            Assert.IsTrue(canEmulate, "Emulation should be supported in browser");
-        }`
-### setScriptExecutionDisabledAndEnableAgainTest
-The setScriptExecutionDisabledAndEnableAgainTest demonstrates the ability to disable and enable browser-side javascript execution using the following methods:
+<img width="1030" alt="image" src="https://user-images.githubusercontent.com/110230000/228207573-3d793213-a3d3-4c86-8c3a-158c99bcb8e3.png">
+
+### Should_BePossibleTo_SetScriptExecutionDisabled_AndEnableAgain
+The Should_BePossibleTo_SetScriptExecutionDisabled_AndEnableAgain demonstrates the ability to disable and enable browser-side javascript execution using the following methods:
 
 void setScriptExecutionDisabled(boolean value) - enables (value = false) and disables (value = true) javascript execution in the browser;
 void setScriptExecutionDisabled() - disables javascript execution in the browser.
 This test uses a web page containing buttons that trigger various Alerts using javascscript. After calling the setScriptExecutionDisabled() method, Alert will not appear when the button is clicked (a NoAlertPresentException is thrown). Next, the JS execution is activated using setScriptExecutionDisabled(true) and now Alert will be called when the button is clicked.
-![image](https://user-images.githubusercontent.com/110230000/225859943-7171bc8c-7b2f-4911-96d4-5d461b6ea6f1.png)
+<img width="1064" alt="image" src="https://user-images.githubusercontent.com/110230000/228207811-5c3a432e-dda9-4af8-ade5-21bfd10d31e8.png">
 
 ### setScriptExecutionDisabledAndEnableAgainTest
 The setScriptExecutionDisabledAndEnableAgainTest test demonstrates the ability to enable/disable emulation of touch actions (like on smartphones), which is implemented using the following methods:
