@@ -74,8 +74,32 @@ void setGeolocationOverride(double latitude, double longitude) - a wrapper over 
 void clearGeolocationOverride() - resets the overridden geolocation set by the setGeolocationOverride() method.
 Geolocation override is demonstrated in the OverrideGeolocationTest class.
 
-![image](https://user-images.githubusercontent.com/110230000/225858224-0aefde48-8905-4f8e-baf6-8b8311719837.png)
+```c#
+        [Test]
+        public void Should_BePossibleTo_SetAndClearGeoLocationOverride()
+        {
+            CheckGeolocationOverride(
+                (latitude, longitude, accuracy) => 
+                Assert.DoesNotThrowAsync(() => DevTools.SetGeoLocationOverride(latitude, longitude, accuracy), "Should be possible to override geoLocation"),
+                () => Assert.DoesNotThrowAsync(() => DevTools.ClearGeolocationOverride(), "Should be possible to clear geoLocation"));
+        }
 
+        [Test]
+        public void Should_BePossibleTo_SetAndClearGeoLocationOverride_ByExecutingCdpCommand()
+        {
+            CheckGeolocationOverride(
+                   (latitude, longitude, accuracy) =>
+                   DevTools.ExecuteCdpCommand(
+                       new SetGeolocationOverrideCommandSettings().CommandName,
+                       new Dictionary<string, object>
+                       {
+                        { "latitude", latitude},
+                        { "longitude", longitude},
+                        { "accuracy", accuracy},
+                       }),
+                   () => DevTools.ExecuteCdpCommand(new ClearGeolocationOverrideCommandSettings().CommandName, new Dictionary<string, object>()));
+        }
+```
 In the overrideGeolocationTest test, using the setGeolocationOverride() method, a new geolocation is set (LAT_FOR_OVERRIDE, LNG_FOR_OVERRIDE coordinates) and checks that the coordinates have been changed. Next, the geolocation is reset using the clearGeolocationOverride() method to the default value and it is checked that the coordinate values have returned to their original values.
 ## Device Emulation
 Using the DevTools commands, it is possible to emulate various devices by overriding the screen size (width, height), device type (desktop or mobile) and orientation (portrait or landscape). In Aquality Selenium, work with this functionality is carried out using the following methods:
