@@ -1,7 +1,7 @@
 * [Home](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki)
 
 * Documentation
-  * [In English](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/Overview-(English))
+  * [Selenium 4 Support](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/Overview-(English))
 
 * [IExplorer Settings](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/IExplorer-Settings)
 
