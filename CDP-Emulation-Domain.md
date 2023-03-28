@@ -1,9 +1,15 @@
 # CDP Emulation Domain
 ## Common emulation commands
 The test class EmulationTests demonstrates several common emulation commands that are not related by the common functionality.
-### browserCanEmulateTest
-The browserCanEmulateTest test demonstrates the canEmulate() method, which checks whether the current browser supports device emulation.
-![image](https://user-images.githubusercontent.com/110230000/225859835-24161262-83b8-4183-82e5-bfd9c2f4bb7f.png)
+### Should_BePossibleTo_CheckThatBrowserCanEmulate
+The Should_BePossibleTo_CheckThatBrowserCanEmulate test demonstrates the canEmulate() method, which checks whether the current browser supports device emulation.
+`        [Test]
+        public void Should_BePossibleTo_CheckThatBrowserCanEmulate()
+        {
+            var canEmulate = false;
+            Assert.DoesNotThrowAsync(async () => canEmulate = await DevTools.CanEmulate(), "Should be possible to check that browser can emulate");
+            Assert.IsTrue(canEmulate, "Emulation should be supported in browser");
+        }`
 ### setScriptExecutionDisabledAndEnableAgainTest
 The setScriptExecutionDisabledAndEnableAgainTest demonstrates the ability to disable and enable browser-side javascript execution using the following methods:
 
