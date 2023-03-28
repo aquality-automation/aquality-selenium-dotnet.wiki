@@ -4,13 +4,15 @@ The test class EmulationTests demonstrates several common emulation commands tha
 ### Should_BePossibleTo_CheckThatBrowserCanEmulate
 The Should_BePossibleTo_CheckThatBrowserCanEmulate test demonstrates the canEmulate() method, which checks whether the current browser supports device emulation.
 
-`        [Test]
+```c#
+        [Test]
         public void Should_BePossibleTo_CheckThatBrowserCanEmulate()
         {
             var canEmulate = false;
             Assert.DoesNotThrowAsync(async () => canEmulate = await DevTools.CanEmulate(), "Should be possible to check that browser can emulate");
             Assert.IsTrue(canEmulate, "Emulation should be supported in browser");
-        }`
+        }
+```
 
 ### Should_BePossibleTo_SetScriptExecutionDisabled_AndEnableAgain
 The Should_BePossibleTo_SetScriptExecutionDisabled_AndEnableAgain demonstrates the ability to disable and enable browser-side javascript execution using the following methods:
