@@ -2,7 +2,6 @@
 
 * Documentation
   * [In English](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/Overview-(English))
-  * [In Russian](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/Overview-(Russian))
 
 * [IExplorer Settings](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/IExplorer-Settings)
 
