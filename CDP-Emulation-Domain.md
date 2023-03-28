@@ -38,16 +38,8 @@ This test uses a web page containing buttons that trigger various Alerts using j
             Assert.DoesNotThrow(() => AqualityServices.Browser.HandleAlert(AlertAction.Accept), "Alert should appear and be handled as JS scripts are enabled again");
         }
 ```
-### setScriptExecutionDisabledAndEnableAgainTest
-The setScriptExecutionDisabledAndEnableAgainTest test demonstrates the ability to enable/disable emulation of touch actions (like on smartphones), which is implemented using the following methods:
 
-void setTouchEmulationEnabled(boolean enabled, Optional<Integer> maxTouchPoints) - enables and disables touch emulation, and also sets the maximum number of simultaneous touch points (by default maxTouchPoints = 1);
-void setTouchEmulationEnabled(boolean enabled) - similar to the previous method in functionality, maxTouchPoints value is set to 1;
-void setTouchEmulationEnabled() - can only enable touch emulation.
-In this test, firstly it checks that touches are disabled (tests are run on a PC). Next, the setTouchEmulationEnabled() and setTouchEmulationEnabled(false) methods are called in sequence to check that touches have been enabled and then disabled.
-![image](https://user-images.githubusercontent.com/110230000/225860872-e208ede3-fe07-4372-88b7-5fefaf9dea36.png)
-
-### setEmulatedMediaTest
+### Should_BePossibleTo_SetEmulatedMedia
 Using DevTools, it is possible to override the mediaType property of the device that CSS media queries are oriented to when generating styles (one style for PCs, another for smartphones, third for TVs, etc.). Aquality Selenium works with this property using the following methods:
 
 void setEmulatedMedia(Optional<String> media, Optional<Map<String, String>> mediaFeatures) - sets the media type and properties to be emulated (such as screen sizes, aspect ratio, etc.). Empty media disables mediaType override;
@@ -55,8 +47,23 @@ void setEmulatedMedia(String media, Map<String, String> mediaFeatures) - the met
 void setEmulatedMedia(Map<String, Object> params) - sets the mediaType emulation through parameters that are directly used in the DevTools command for the Emulation.setEmulatedMedia method;
 void disableEmulatedMediaOverride() - disables media type override.
 The setEmulatedMediaTest test demonstrates media type overriding.
-![image](https://user-images.githubusercontent.com/110230000/225860379-94183f92-a534-41d3-92a3-9aeb3fc37f9f.png)
+```c#
+        [Test]
+        public void Should_BePossibleTo_SetEmulatedMedia()
+        {
+            const string emulatedMedia = "projection";
 
+            static string getMediaType() => AqualityServices.Browser.ExecuteScriptFromFile<string>("Resources.GetMediaType.js");
+            var initialValue = getMediaType();
+            Assume.That(initialValue, Does.Not.Contain(emulatedMedia), "Initial media type should differ from value to be set");
+
+            Assert.DoesNotThrowAsync(() => DevTools.SetEmulatedMedia(emulatedMedia, new Dictionary<string, string> { { "width", DeviceModeSettingWidth.ToString() } }), 
+                "Should be possible to set emulated media");
+            Assert.AreEqual(emulatedMedia, getMediaType(), "Media type should equal to emulated");
+            Assert.DoesNotThrowAsync(() => DevTools.DisableEmulatedMediaOverride(), "Should be possible to disable emulated media override");
+            Assert.AreEqual(initialValue, getMediaType(), "Media type should equal to initial after disabling the override");
+        }
+```
 
 ## Geolocation emulation
 In Aquality Selenium, arbitrary geolocation is emulated using the following methods:
