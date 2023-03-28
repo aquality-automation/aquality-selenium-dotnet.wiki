@@ -1,0 +1,63 @@
+# CDP Emulation Domain
+## Common emulation commands
+The test class EmulationTests demonstrates several common emulation commands that are not related by the common functionality.
+### browserCanEmulateTest
+The browserCanEmulateTest test demonstrates the canEmulate() method, which checks whether the current browser supports device emulation.
+![image](https://user-images.githubusercontent.com/110230000/225859835-24161262-83b8-4183-82e5-bfd9c2f4bb7f.png)
+### setScriptExecutionDisabledAndEnableAgainTest
+The setScriptExecutionDisabledAndEnableAgainTest demonstrates the ability to disable and enable browser-side javascript execution using the following methods:
+
+void setScriptExecutionDisabled(boolean value) - enables (value = false) and disables (value = true) javascript execution in the browser;
+void setScriptExecutionDisabled() - disables javascript execution in the browser.
+This test uses a web page containing buttons that trigger various Alerts using javascscript. After calling the setScriptExecutionDisabled() method, Alert will not appear when the button is clicked (a NoAlertPresentException is thrown). Next, the JS execution is activated using setScriptExecutionDisabled(true) and now Alert will be called when the button is clicked.
+![image](https://user-images.githubusercontent.com/110230000/225859943-7171bc8c-7b2f-4911-96d4-5d461b6ea6f1.png)
+
+### setScriptExecutionDisabledAndEnableAgainTest
+The setScriptExecutionDisabledAndEnableAgainTest test demonstrates the ability to enable/disable emulation of touch actions (like on smartphones), which is implemented using the following methods:
+
+void setTouchEmulationEnabled(boolean enabled, Optional<Integer> maxTouchPoints) - enables and disables touch emulation, and also sets the maximum number of simultaneous touch points (by default maxTouchPoints = 1);
+void setTouchEmulationEnabled(boolean enabled) - similar to the previous method in functionality, maxTouchPoints value is set to 1;
+void setTouchEmulationEnabled() - can only enable touch emulation.
+In this test, firstly it checks that touches are disabled (tests are run on a PC). Next, the setTouchEmulationEnabled() and setTouchEmulationEnabled(false) methods are called in sequence to check that touches have been enabled and then disabled.
+![image](https://user-images.githubusercontent.com/110230000/225860872-e208ede3-fe07-4372-88b7-5fefaf9dea36.png)
+
+### setEmulatedMediaTest
+Using DevTools, it is possible to override the mediaType property of the device that CSS media queries are oriented to when generating styles (one style for PCs, another for smartphones, third for TVs, etc.). Aquality Selenium works with this property using the following methods:
+
+void setEmulatedMedia(Optional<String> media, Optional<Map<String, String>> mediaFeatures) - sets the media type and properties to be emulated (such as screen sizes, aspect ratio, etc.). Empty media disables mediaType override;
+void setEmulatedMedia(String media, Map<String, String> mediaFeatures) - the method is similar to the previous one, only without the use of Optional;
+void setEmulatedMedia(Map<String, Object> params) - sets the mediaType emulation through parameters that are directly used in the DevTools command for the Emulation.setEmulatedMedia method;
+void disableEmulatedMediaOverride() - disables media type override.
+The setEmulatedMediaTest test demonstrates media type overriding.
+![image](https://user-images.githubusercontent.com/110230000/225860379-94183f92-a534-41d3-92a3-9aeb3fc37f9f.png)
+
+
+## Geolocation emulation
+In Aquality Selenium, arbitrary geolocation is emulated using the following methods:
+
+void setGeolocationOverride(Optional<Number> latitude, Optional<Number> longitude, Optional<Number> accuracy) - sets the current latitude, longitude, and geolocation accuracy. Omitting any of the parameters emulates position unavailable;
+void setGeolocationOverride(double latitude, double longitude, double accuracy) - has almost the same functionality as the previous method, the only difference is the use of primitives as parameters;
+void setGeolocationOverride(double latitude, double longitude) - a wrapper over the previous method, setting accuracy = 1. That is 100% geolocation accuracy.
+void clearGeolocationOverride() - resets the overridden geolocation set by the setGeolocationOverride() method.
+Geolocation override is demonstrated in the OverrideGeolocationTest class.
+
+![image](https://user-images.githubusercontent.com/110230000/225858224-0aefde48-8905-4f8e-baf6-8b8311719837.png)
+
+In the overrideGeolocationTest test, using the setGeolocationOverride() method, a new geolocation is set (LAT_FOR_OVERRIDE, LNG_FOR_OVERRIDE coordinates) and checks that the coordinates have been changed. Next, the geolocation is reset using the clearGeolocationOverride() method to the default value and it is checked that the coordinate values have returned to their original values.
+## Device Emulation
+Using the DevTools commands, it is possible to emulate various devices by overriding the screen size (width, height), device type (desktop or mobile) and orientation (portrait or landscape). In Aquality Selenium, work with this functionality is carried out using the following methods:
+
+void setDeviceMetricsOverride(Integer width, Integer height, Number deviceScaleFactor, Boolean mobile, Optional<String> screenOrientationType, Optional<Integer> screenOrientationAngle) - sets the width, height, scale, device type, orientation type, and angle at which the device is located;
+void setDeviceMetricsOverride(Integer width, Integer height, Number deviceScaleFactor, Boolean mobile) - overloaded version of the previous method with default values for screenOrientationType and screenOrientationAngle;
+void setDeviceMetricsOverride(Map<String, Object> params) - in this method, the device is configured using the Map<String, Object> params object, where the key is the name of the parameter (for example, the screen width), the value is the value of this parameter. These parameters are directly used in DevTools method Emulation.setDeviceMetricsOverride;
+void clearDeviceMetricsOverride() - resets overridden device metrics.
+The DeviceEmulationTest test class demonstrates how these methods work.
+![image](https://user-images.githubusercontent.com/110230000/225859345-e74a890b-d165-4bb4-821b-4a4d5c2a0ff4.png)
+In the setAndClearDeviceMetricsOverrideTest test, the setDeviceMetricsOverride() method is used to set the width, height, scale, and device type. Checks for all tests are carried out in the checkDeviceMetricsOverride(Runnable setAction) method.
+
+![image](https://user-images.githubusercontent.com/110230000/225861597-af0a8a1b-e108-4870-911c-4ecff4dd2f40.png)
+This method assert that the current screen height is different from the set height, then runs the setAction action to override the device metrics and checks that the screen height has been overridden. Then the overridden values are reset to default values using clearDeviceMetricsOverride() method and success of this action is checked.
+![image](https://user-images.githubusercontent.com/110230000/225861831-a7ffff2f-36b6-4b6e-9f2a-2994f239f3ed.png)
+In the setAndClearDeviceMetricsOverrideWithVersionSpecificParametersTest, device size override is performed using the generic <X> X sendCommand(Command<X> command) method of the DevToolsHandling class, which sends an arbitrary DevTools Command (class from org.openqa.selenium.devtools package) to the browser. In this case, an Emulation.setDeviceMetricsOverride() command is sent, the result of which is similar to the actions performed in the previous test.
+![image](https://user-images.githubusercontent.com/110230000/225861895-9e2e80e1-2844-4058-9e45-96390909890d.png)
+In the setAndClearDeviceMetricsOverrideWithParametersMapTest the device dimensions are overridden using the setDeviceMetricsOverride(Map<String, Object> params) method, where width, height, scale, device type and orientation are overridden as in the previous test. 
