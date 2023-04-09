@@ -5,7 +5,7 @@
     * [CDP Network Domain](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/CDP-Network-Domain)
     * [DevTools handling]()
     * [JS handling](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/JS-handling)
-    * [User agent override]()
+    * [User agent override](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/User-agent-override)
     * [Relative locators]()
 
 * [IExplorer Settings](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/IExplorer-Settings)
