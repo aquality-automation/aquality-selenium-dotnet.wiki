@@ -4,7 +4,7 @@
     * [CDP Emulation Domain](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/CDP-Emulation-Domain)
     * [CDP Network Domain](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/CDP-Network-Domain)
     * [DevTools handling]()
-    * [JS handling]()
+    * [JS handling](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/JS-handling)
     * [User agent override]()
     * [Relative locators]()
 
