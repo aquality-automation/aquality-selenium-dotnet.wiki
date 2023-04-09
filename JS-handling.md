@@ -2,52 +2,50 @@ Selenium 4 introduces several ways to work with JavaScript on the client side (i
 
 Client-side event listeners;
 Execution of JS code in the browser.
-In Aquality Selenium, this functionality is mainly implemented in the [JavaScriptHandling](https://github.com/aquality-automation/aquality-selenium-java/blob/master/src/main/java/aquality/selenium/browser/devtools/JavaScriptHandling.java) class, as well as in several auxiliary classes. The work of these classes is demonstrated in the test classes [DomMonitoringTest](https://github.com/aquality-automation/aquality-selenium-java/blob/master/src/test/java/tests/usecases/devtools/DomMonitoringTest.java), [InitializationScriptsTests](https://github.com/aquality-automation/aquality-selenium-java/blob/master/src/test/java/tests/usecases/devtools/InitializationScriptsTests.java), [JavaScriptEventTests](https://github.com/aquality-automation/aquality-selenium-java/blob/master/src/test/java/tests/usecases/devtools/JavaScriptEventTests.java) and [JavaScriptSnippetsTests](https://github.com/aquality-automation/aquality-selenium-java/blob/master/src/test/java/tests/usecases/devtools/JavaScriptSnippetsTests.java).
+In Aquality Selenium, this functionality is mainly implemented in the [JavaScriptHandling] class, as well as in several auxiliary classes. The work of these classes is demonstrated in the test classes [JavaScriptHandlingTests]
 
-## ConsoleEvent listener
-The addJavaScriptConsoleApiListener(Consumer<ConsoleEvent> listener) method sets the browser console JS call listener for the current Browser instance. The listener uses an instance of the ConsoleEvent class for its work, which contains information about the script being executed. A single Browser can have multiple similar listeners at the same time. An example of using this method is given below.
-![image](https://user-images.githubusercontent.com/110230000/225875076-a70c2bf2-118a-4035-9fe5-1725506ec65f.png)
-In this example, a consoleListener is added that adds all messages that occur in the browser console to to the apiCalledMessages List . The stopEventMonitoring() method deletes all added JS listeners.
+## Should_BePossibleTo_SubscribeToDomMutationEvent_AndUnsubscribeFromIt
+Test method that tests the behavior of subscribing and unsubscribing from a DOM mutation event using a JavaScript engine. The test starts by creating a new instance of a WelcomeForm object and a list to store the DOM mutation data. Then, it sets up an event handler that adds any received DOM mutation data to the list.
 
-##  JavascriptException listener
-The addJavaScriptExceptionThrownListener(Consumer<JavascriptException> listener) method sets up the listener for JS exceptions thrown in the browser. The listener uses an instance of the JavascriptException class for its work, containing information about a specific JS exception. A single Browser can have multiple similar listeners at the same time. An example of using this method is given below.
-![image](https://user-images.githubusercontent.com/110230000/225875133-7375294f-279b-4861-a860-736c71ceec7d.png)
-In this example, an exceptionListener is set that adds all JS browser exception messages to the apiCalledMessages List. The stopEventMonitoring() method removes all added JS listeners.
+Next, the test ensures that it is possible to start and enable DOM mutation monitoring without throwing an exception. It then opens the WelcomeForm, sets an attribute on one of its labels, and waits for a DOM mutation event to be fired and added to the list. The test then verifies that the received mutation data matches the expected attribute name and value.
 
-## DomMutationEvent listener
-The addDomMutatedListener(Consumer<DomMutationEvent> listener) method sets a listener for events that occur when element attributes change. The listener uses an instance of the DomMutationEvent class for its work, containing information about changing a particular element. A fragment of this class with fields and a constructor can be seen below.
-![image](https://user-images.githubusercontent.com/110230000/225875202-03d5a478-cb3e-48aa-9f35-7b88cb7fd0e3.png)
-A single Browser can have multiple similar listeners at the same time. An example of using this method is given below.
-![image](https://user-images.githubusercontent.com/110230000/225875227-7bbdb7a6-0c7c-4fa4-8a09-3c4c006340e8.png)
-In the testSubscribeToDomMutationEventAndDisableMonitoring test, all attribute value changes are written to the attributeValueChanges list using the addDomMutatedListener(...) method. Next, a new attribute (cheese="Gouda") is added to one of the form elements and it is checked that this change was written to attributeValueChanges. It also checks the contents of the DomMutationEvent instance. Next, the state of the JavaScriptHandling instance is reset using the reset() method and it is checked that the listener is no longer running and that attribute changes are no longer written to the attributeValueChanges list.
+The test then unsubscribes from the DOM mutation event by removing the event handler and sets another attribute on the same label. It waits for a specified timeout and asserts that no new mutation events were fired and added to the list. Finally, it disables DOM mutation monitoring and stops event monitoring, ensuring that these operations do not throw exceptions.
 
-##  Pinned scripts
-Selenium 4 has extended the functionality of the JavascriptExecutor interface with new methods that allow to work with pinned scripts - scripts added directly to the current web driver session. That is, you can load the script once and then call it by identifier, instead of loading this code every time. In Aquality Selenium, pinned scripts are handled using two classes:
+##  Should_BePossibleTo_PinScript_AndUnpinIt
+The test method, named Should_BePossibleTo_PinScript_AndUnpinIt, tests the functionality of the PinScript() and UnpinScript() methods in a JavaScriptEngine class. The JavaScriptEngine class is used to execute JavaScript code and is being tested here to ensure that it can correctly pin and unpin a script.
 
-JavaScriptHandling - it implements common methods for working with scripts:
-ScriptKey pinScript(String script) - adds a script to the current session of the web driver and returns a ScriptKey object - the identifier of this script
-void unpinScript(ScriptKey pinnedScript) - removes script by key pinnedScript;
-void clearPinnedScripts() - removes all pinned scripts;
-Set<ScriptKey> getPinnedScripts() - returns the keys of all pinned scripts;
+The test begins by calling GetElementXPath.GetScript() to retrieve a JavaScript script. The script is then pinned using the PinScript() method of the JavaScriptEngine class. The ExecuteScript() method is then called on the pinned script to retrieve an XPath value for a UI element on a WelcomeForm object. The retrieved XPath value is then asserted to be not empty and equal to an expected value.
 
-[JsActions](https://github.com/aquality-automation/aquality-selenium-java/blob/master/src/main/java/aquality/selenium/elements/actions/JsActions.java) - an instance of this class contains in its fields information about the IElement element, against which the added script will be executed. Methods of this class are based on JS code execution. The peculiarity of these methods is that the first argument to the scripts is the IElement itself. Here are some of the JsActions class methods:
-String getXPath() - returns the xPath of an element by executing the code from [getElementXPath.js](https://github.com/aquality-automation/aquality-selenium-java/blob/master/src/main/resources/js/getElementXPath.js);
-String getElementText() - returns the text of an element by executing the code from [getElementText.js](https://github.com/aquality-automation/aquality-selenium-java/blob/master/src/main/resources/js/getElementText.js);
-void setValue(final String value) - sets a value to an element (the value attribute) by executing the code from [setValue.js](https://github.com/aquality-automation/aquality-selenium-java/blob/master/src/main/resources/js/setValue.js);
-Object executeScript(ScriptKey pinnedScript, Object... args) -  executes the script by the given pinnedScript key with args arguments.
-Below are two tests that demonstrate how pinned scripts work.
-![image](https://user-images.githubusercontent.com/110230000/225875325-5e87ad47-1c68-4b27-8cf2-931c8350cb59.png)
-In the testPinScriptAndUnpinIt test, a script ([getElementXPath.js](https://github.com/aquality-automation/aquality-selenium-java/blob/master/src/main/resources/js/getElementXPath.js)) is added, which returns the xPath of the passed element. The xPath obtained in this way is compared with the xPath obtained by the getXPath() method. Next, the previously loaded script is deleted using the unpinScript(ScriptKey pinnedScript) method and it is checked that the script is not present in this session. Finally, the state of the JavascriptHandling instance is reset using the reset() method.
-![image](https://user-images.githubusercontent.com/110230000/225875379-6472bbb8-ad4d-4de1-ba9d-558ab107520f.png)
-In the testPinScriptWithoutReturnedValueAndUnpinAll test, a script ([setValue.js](https://github.com/aquality-automation/aquality-selenium-java/blob/master/src/main/resources/js/setValue.js)) is added that sets the value of the form element (the value attribute) authenticationForm, and then the correctness of this script is checked. The rest of the steps are the same as the steps in the testPinScriptAndUnpinIt test.
+The test then verifies that the script can be unpinned using the UnpinScript() method and that attempting to execute the unpinned script using the ExecuteScript() method results in a JavaScriptException. Finally, the test checks that the Reset() method of the JavaScriptEngine class can be called without throwing an exception.
 
-##  Initialization scripts
-Selenium 4 also added the ability to load scripts that are executed automatically on every page load. The main methods of the [JavaScriptHandling](https://github.com/aquality-automation/aquality-selenium-java/blob/master/src/main/java/aquality/selenium/browser/devtools/JavaScriptHandling.java) class that implement this functionality:
+Overall, this test checks that the JavaScriptEngine class can correctly pin and unpin scripts, execute pinned scripts, and reset the monitoring state without errors.
 
-InitializationScript addInitializationScript(String scriptName, String script) - adds a script, which will be executed on every page load, to the current web driver session. The first parameter scriptName is an alias of this script, this is the name that will be displayed in the logs. The method returns an instance of class InitializationScript, which is an identifier of the added script and contains all information about it (scriptId, scriptName, script);
-void removeInitializationScript(InitializationScript script) - removes the specified script from the pool of scripts that are executed on every page load;
-void clearInitializationScripts() - removes all IntializationScripts;
-List<InitializationScript> getInitializationScripts() - returns the list of scripts executed at each page load;
-One use case of initialisation scripts is demonstrated in the testAddInitializationScriptGetItThenRemoveOrClear test.
-![image](https://user-images.githubusercontent.com/110230000/225875495-0672b136-3dea-42d6-aadf-6899a5b08ed4.png)
-In this test, using the addInitializationScript(String scriptName, String script) method, a script is added that calls the Confirm Alert every time the page is loaded. The test verifies that the contents of the InitializationScript instance match the added script,  as well as its functionality. The test then tests various methods for removing the initialization script (using removeInitializationScript(InitializationScript script), clearInitializationScripts(), and clearAll()).
+##  Should_BePossibleTo_SubscribeToJavaScriptConsoleApiCalledEvent_AndUnsubscribeFromIt
+This test checks the functionality of subscribing and unsubscribing to an event that is raised when a JavaScript console API is called.
+
+The test starts by defining a console API script and creating an empty list to store any messages that are captured by the event handler. The JavaScriptConsoleApiCalled event is then subscribed to using the eventHandler function.
+
+The test then asserts that starting the event monitoring process with StartEventMonitoring() does not throw an exception.
+
+Next, the console API script is executed using a browser object from the AqualityServices library. A wait condition is then set to ensure that the apiCalledMessages list has increased in size, indicating that the event handler has been called and the message has been captured.
+
+The test then asserts that the count of messages in apiCalledMessages has increased.
+
+The event handler is then unsubscribed from the JavaScriptConsoleApiCalled event and the console API script is executed again. Another wait condition is set to ensure that the number of messages in apiCalledMessages does not increase any further. The test then asserts that the number of messages in apiCalledMessages is the same as it was before the second execution of the console API script, indicating that unsubscribing from the event was successful.
+
+Overall, this test checks that subscribing and unsubscribing to the JavaScriptConsoleApiCalled event works as expected, and that messages from the event are properly captured and stored.
+
+##  Should_BePossibleTo_SubscribeToJavaScriptConsoleApiCalledEvent_AndUnsubscribeFromIt
+This test checks the functionality related to adding, subscribing, and removing script callback bindings.
+
+The test begins by defining a script string and a script name, then sets up an event handler to capture events related to script callbacks. The test asserts that it is possible to add an initialization script and start event monitoring without throwing any exceptions.
+
+Next, the test attempts to refresh the page with an alert and handle the alert using the Accept action. This is done to trigger the initialization script. The test then asserts that it is possible to add a script callback binding without throwing any exceptions.
+
+To confirm that the script callback binding is working, the test asserts that an alert triggered by the initialization script is not handled when the binding is in place. The test also waits for the script callback event to fire and confirms that the event handler captured the expected script name.
+
+The test then refreshes the page and confirms that another event was noticed and that the script callback binding can be read from the JavaScript engine.
+
+The test then removes the script callback binding, confirms that it was successfully removed, and then adds it back again to confirm that it can be added again. The test then clears all script callback bindings and asserts that the list is empty.
+
+Finally, the test unsubscribes from the event handler, refreshes the page, and confirms that no new events were noticed.
