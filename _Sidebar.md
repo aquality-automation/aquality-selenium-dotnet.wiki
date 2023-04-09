@@ -6,7 +6,7 @@
     * [DevTools handling]()
     * [JS handling](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/JS-handling)
     * [User agent override](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/User-agent-override)
-    * [Relative locators]()
+    * [Relative locators](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/Relative-Locators)
 
 * [IExplorer Settings](https://github.com/aquality-automation/aquality-selenium-dotnet/wiki/IExplorer-Settings)
 
