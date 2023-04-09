@@ -3,7 +3,7 @@ The [DevToolsHandling](https://github.com/aquality-automation/aquality-selenium-
 ## Performance metrics
 Selenium 4 implements methods to collect performance metrics based on CDP [Performance](https://chromedevtools.github.io/devtools-protocol/tot/Performance/) methods (e.g. Nodes - number of DOM nodes on a page, ScriptDuration - total execution of all JS scripts). The following wrapper methods were created in Aquality Selenium to collect performance metrics:
 
-void enablePerformanceMonitoring(String timeDomain) - enables collecting and reporting performance metrics with timeDomain explicitly specified;
+void EnablePerfomanceMonitoring() - enables collecting and reporting performance metrics with timeDomain explicitly specified;
 void enablePerformanceMonitoring() - enables collecting and reporting performance metrics with timeDomain set by default;
 void disablePerformanceMonitoring() - disables collecting and reporting performance metrics;
 Map<String, Number> getPerformanceMetrics() - returns the current values of performance metrics as a Map, where the key is the name of the metric, Number is its current value
